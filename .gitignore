@@ -1,0 +1,7 @@
+/target/
+node_modules/
+/web/app/dist/
+# Each build of crates/desktop writes these again.
+/crates/desktop/gen/
+/crates/desktop/permissions/
+.DS_Store

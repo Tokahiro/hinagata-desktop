@@ -1,0 +1,11 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/presentation" },
+    { "path": "packages/presentation/tests" },
+    { "path": "packages/adapter-tauri" },
+    { "path": "packages/adapter-tauri/tests" },
+    { "path": "app" },
+    { "path": "e2e" }
+  ]
+}

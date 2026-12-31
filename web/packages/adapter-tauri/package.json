@@ -1,0 +1,13 @@
+{
+  "name": "@app/adapter-tauri",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "app": {
+    "ring": "adapter"
+  },
+  "dependencies": {
+    "@app/presentation": "workspace:*",
+    "@tauri-apps/api": "2.13.0"
+  }
+}

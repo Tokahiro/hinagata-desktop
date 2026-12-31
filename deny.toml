@@ -1,0 +1,60 @@
+[graph]
+# The systems for which the dependencies are checked.
+targets = [
+    "aarch64-apple-darwin",
+    "aarch64-unknown-linux-gnu",
+    "x86_64-pc-windows-msvc",
+    "x86_64-unknown-linux-gnu",
+]
+all-features = true
+
+[advisories]
+unmaintained = "all"
+# These crates are now part of zbus 6. The single-instance plugin still needs zbus 5, on Linux only.
+ignore = [
+    { id = "RUSTSEC-2026-0370", reason = "zvariant, part of zbus 6" },
+    { id = "RUSTSEC-2026-0371", reason = "zbus_names, part of zbus 6" },
+    { id = "RUSTSEC-2026-0372", reason = "zvariant_derive, part of zbus 6" },
+]
+
+[licenses]
+# `option-ext` and the crates with which Tauri reads CSS have the license MPL-2.0. It applies only to
+# the files of those crates.
+allow = [
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-3-Clause",
+    "MIT",
+    "MIT-0",
+    "MPL-2.0",
+    "Unicode-3.0",
+    "Zlib",
+]
+# Skips the packages of this repository, which have `publish = false`.
+private = { ignore = true }
+
+[bans]
+# Tauri depends on two versions of several crates.
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+# Only the listed crates can depend directly on Tauri, its runtime or the database. This includes
+# external crates.
+deny = [
+    { crate = "tauri", wrappers = [
+        "desktop",
+        "tauri-plugin-dialog",
+        "tauri-plugin-fs",
+        "tauri-plugin-log",
+        "tauri-plugin-single-instance",
+    ], reason = "only the desktop program" },
+    { crate = "tokio", wrappers = [
+        "tauri",
+        "tauri-plugin-single-instance",
+    ], reason = "only Tauri needs an async runtime" },
+    { crate = "rusqlite", wrappers = ["adapter-sqlite"], reason = "only the store knows SQL" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

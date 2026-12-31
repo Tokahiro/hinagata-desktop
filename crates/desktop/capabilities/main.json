@@ -1,0 +1,11 @@
+{
+  "identifier": "main",
+  "description": "The commands that the main window can call",
+  "windows": ["main"],
+  "permissions": [
+    "allow-get-household",
+    "allow-add-person",
+    "allow-add-expense",
+    "allow-remove-expense"
+  ]
+}

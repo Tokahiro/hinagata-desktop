@@ -1,0 +1,6 @@
+[toolchain]
+# Pinned, so that a new release cannot break CI. Change it together with
+# `rust-version` in Cargo.toml.
+channel = "1.100.1"
+profile = "minimal"
+components = ["clippy", "rustfmt"]
