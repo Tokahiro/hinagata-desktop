@@ -15,7 +15,8 @@
         "height": 800,
         "minWidth": 360,
         "minHeight": 480,
-        "preventOverflow": true
+        "preventOverflow": true,
+        "center": true
       }
     ],
     "security": {
@@ -35,6 +36,6 @@
       "icons/icon.ico"
     ],
     "resources": { "../../LICENSE": "LICENSE" },
-    "macOS": { "minimumSystemVersion": "13.3" }
+    "macOS": { "minimumSystemVersion": "13.3", "signingIdentity": "-" }
   }
 }

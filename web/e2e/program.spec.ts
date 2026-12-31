@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { stat } from "node:fs/promises";
 import { join } from "node:path";
 
 import { button, identifier, section, until, User } from "./window.ts";
@@ -45,7 +46,10 @@ test("add people and expenses, and keep them after a restart", async () => {
     expect(await window.run("done(window.errors)")).toEqual([]);
   }
   // The app data folder is named after the identifier in tauri.conf.json.
-  expect(await Bun.file(join(user.home, identifier, "household.db")).exists()).toBe(true);
+  const data = join(user.home, identifier);
+  expect(await Bun.file(join(data, "household.db")).exists()).toBe(true);
+  // Other users cannot open it.
+  expect((await stat(data)).mode & 0o777).toBe(0o700);
 
   await using window = await user.open();
   await window.sees(people, "Anna");
@@ -100,19 +104,35 @@ test("a second instance exits and the first one keeps running", async () => {
   await window.sees(people, "Nobody is here yet.");
 });
 
+test("a failed load can be retried, and the focus is not lost", async () => {
+  await using user = await User.create();
+  await using window = await user.open();
+  await window.sees(people, "Nobody is here yet.");
+  const file = join(user.home, identifier, "household.db");
+  const data = await Bun.file(file).bytes();
+  await Bun.write(file, "damaged");
+  await window.type("Name", "Anna");
+  await window.click(button("Add person"));
+  await window.sees("//*[@class='notice']", "The data cannot be read.");
+
+  await Bun.write(file, data);
+  await window.click(button("Try again"));
+  await until("the heading has the focus", () =>
+    window.run("done(document.activeElement?.id === 'title')"),
+  );
+});
+
 test("a startup error is shown in a dialog", async () => {
   await using user = await User.create();
   // A file blocks the path of the data folder.
   const file = join(user.home, "file");
   await Bun.write(file, "");
-  const program = user.start({ DATA_DIR: file });
+  const program = user.start({ EXPENSES_DATA_DIR: file });
   const dialog = ["search", "--name", "^Expenses does not start$"];
   await until("the dialog is there and closes with Return", async () => {
     Bun.spawnSync(["xdotool", ...dialog, "windowfocus", "key", "Return"]);
     return program.exitCode !== null;
   });
   expect(await program.exited).toBe(1);
-  expect(await new Response(program.stdout).text()).toContain(
-    `cannot create the data folder ${file}`,
-  );
+  expect(await new Response(program.stdout).text()).toContain(`cannot create the folder ${file}`);
 });

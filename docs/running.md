@@ -30,8 +30,8 @@ Only one instance can run at a time. If an installed version is open, `cargo run
 window.
 
 **Both commands use the data of an installed version,** and a new migration changes it. To keep your
-data safe, set `DATA_DIR` to the absolute path of another folder first. In PowerShell:
-`$env:DATA_DIR = "C:\Temp\expenses"`.
+data safe, set `EXPENSES_DATA_DIR` to the absolute path of another folder first. In PowerShell:
+`$env:EXPENSES_DATA_DIR = "C:\Temp\expenses"`.
 
 ## Data and log
 
@@ -43,9 +43,11 @@ The data is in the SQLite file `household.db`, in the folder `com.example.expens
 | macOS | `~/Library/Application Support/com.example.expenses` | `~/Library/Logs/com.example.expenses` |
 | Linux | `~/.local/share/com.example.expenses` | `logs` in the same folder |
 
+On Linux and macOS, a new folder is open to your user only. An existing folder keeps its permissions.
+
 Close the program before you copy the file.
 
-`DATA_DIR` sets another data folder. It does not change the log folder.
+`EXPENSES_DATA_DIR` sets another data folder. It does not change the log folder.
 
 On Windows, the uninstaller keeps the data and the log unless the user selects **Delete the
 application data**.
@@ -79,3 +81,7 @@ only.
 
 **The installers are not signed.** Windows and macOS warn about them or block them. Read
 [SECURITY.md](../SECURITY.md).
+
+The program in the `.dmg` has an ad-hoc signature, because Apple silicon [requires a
+signature](https://v2.tauri.app/distribute/sign/macos/#ad-hoc-signing). It does not say who built
+the program.

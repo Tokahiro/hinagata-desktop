@@ -32,11 +32,14 @@ fn main() -> ExitCode {
 }
 
 fn start(app: &App) -> Result<(), Box<dyn Error>> {
+    // Otherwise the log plugin creates the log folder, readable for other users. On Linux, it is in
+    // the data folder.
+    app::create_folder(&app.path().app_log_dir()?)?;
     // Added here and not in `main`, because there a log folder that is not writable ends the
     // program without a message.
     let log = tauri_plugin_log::Builder::new().level(LevelFilter::Warn);
     app.handle().plugin(log.build())?;
-    let data = env::var_os("DATA_DIR").filter(|folder| !folder.is_empty());
+    let data = env::var_os("EXPENSES_DATA_DIR").filter(|folder| !folder.is_empty());
     desktop::start(app, data.map(PathBuf::from))
 }
 

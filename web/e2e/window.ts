@@ -26,7 +26,7 @@ export class User implements AsyncDisposable {
       ...process.env,
       HOME: home,
       XDG_DATA_HOME: home,
-      DATA_DIR: "",
+      EXPENSES_DATA_DIR: "",
       // The WebKit process ends after the program, and Mesa would write its cache into the deleted
       // folder.
       MESA_SHADER_CACHE_DISABLE: "true",

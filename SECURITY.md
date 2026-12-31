@@ -19,7 +19,8 @@ packages.
 ## Known limits
 
 - **The installers are not signed.** Users cannot verify who built an installer, and Windows and
-  macOS warn about it or block it. Send it directly to people who know you.
+  macOS warn about it or block it. Send it directly to people who know you. For macOS,
+  [Apple's page](https://support.apple.com/en-us/102445) says how to open such a program.
 - **No automatic updates.** Tell your users when there is a new version.
 - The webview gets its security updates from the system: through WebView2, macOS, or the Linux
   distribution. The AppImage contains its own WebKitGTK, so it needs a new AppImage for each update.

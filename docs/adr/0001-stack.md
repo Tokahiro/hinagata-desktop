@@ -13,8 +13,8 @@ database, and a check must enforce that. At most two languages.
 - **Electron.** It includes Chromium, so the front end looks the same on each system. But the main
   process is JavaScript, so a Rust core needs a native module, a second process or WebAssembly.
 - **Slint.** The front end is written in Slint's own language and compiled into the program,
-  without a webview. But it cannot share the front end with the web template. Use it for a program
-  that works closely with Windows or must draw very fast.
+  without a webview. But it cannot share the front end with the web template. For a program that
+  works closely with Windows or must draw very fast, the owner prefers Slint.
 - **The web template as an installed web app**
   ([hinagata-web](https://github.com/Tokahiro/hinagata-web)). It needs a server, and a browser
   limits the access to files and system services.
